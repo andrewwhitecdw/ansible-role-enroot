@@ -58,6 +58,7 @@
 - name: check if kernel unpriv enabled
   shell: "cat /proc/cmdline | grep 'namespace.unpriv_enable=1'"
   register: kernel_unpriv_enable
+  changed_when: false
   failed_when: kernel_unpriv_enable.rc == 127
   tags:
   - molecule-notest
@@ -65,6 +66,7 @@
 - name: check if user namespaces enabled
   shell: "cat /proc/cmdline | grep 'user_namespace.enable=1'"
   register: kernel_user_namespace
+  changed_when: false
   failed_when: kernel_user_namespace.rc == 127
   tags:
   - molecule-notest
