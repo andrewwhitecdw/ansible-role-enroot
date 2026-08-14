@@ -25,6 +25,7 @@
     description: enroot
     baseurl: "{{ enroot_rhel_repo }}"
     gpgkey: "{{ enroot_rhel_repo_gpgkey }}"
+    gpgcheck: true
   when: enroot_rhel_repo is defined
 
 - name: install packages from repo (if defined)
